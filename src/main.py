@@ -1,7 +1,14 @@
 import os
 import shutil
+import sys
 
 from gencontent import generate_pages_recursive
+
+
+if len(sys.argv) <= 1:
+    basepath = "/"
+else:
+    basepath = sys.argv[1]
 
 def dircopy(from_path, dest_path):
     for items in os.listdir(from_path):
@@ -15,11 +22,11 @@ def dircopy(from_path, dest_path):
             dircopy(full_items_from_path, full_items_dest_path)
 
 def main():
-    public = "public"
+    docs = "docs"
     static = "static"
     content = "content"
     template = "template.html"
-    
+
     if not os.path.exists(static):
         raise FileNotFoundError(f"Directory does not exist: {static}")
     if not os.path.exists(content):
@@ -27,12 +34,12 @@ def main():
     if not os.path.exists(template):
         raise FileNotFoundError(f"Template not found: {template}")
     
-    if os.path.exists(public):
-        shutil.rmtree(public)
-    os.makedirs(public, exist_ok=True)
-    dircopy(static, public)
+    if os.path.exists(docs):
+        shutil.rmtree(docs)
+    os.makedirs(docs, exist_ok=True)
+    dircopy(static, docs)
 
-    generate_pages_recursive(content, template, public)
+    generate_pages_recursive(content, template, docs, basepath)
 
 if __name__ == "__main__":
     main()
