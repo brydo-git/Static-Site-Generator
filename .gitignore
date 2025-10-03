@@ -1,0 +1,13 @@
+# Caches
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual Environments
+.venv/
+venv/
+env/
+
+
+# public
+public/
